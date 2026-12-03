@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to Data Science — Keyword Flashcards (Grade 6)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#22306B; --grid:#D3E0F7; --paper:#F5F8FE; --sun:#FFC93C; --mint:#22A68F; --mint-soft:#D6F3EC; --muted:#5A6894;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:"Atkinson Hyperlegible",Verdana,Tahoma,sans-serif; color:var(--ink);
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px; min-height:100vh;
+}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 48px}
+header h1{font-family:"Fredoka","Trebuchet MS",sans-serif;font-weight:600;font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.1;margin:0 0 6px}
+header p{margin:0;color:var(--muted);font-size:1rem;max-width:60ch}
+.stage{perspective:1400px;margin:28px 0 18px}
+.card{
+  position:relative;width:100%;min-height:300px;border:0;padding:0;background:none;cursor:pointer;
+  transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.2,1);font:inherit;color:inherit;text-align:left;border-radius:14px;
+}
+.card.flipped{transform:rotateY(180deg)}
+.card:focus-visible{outline:4px solid var(--sun);outline-offset:6px}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;
+  padding:28px 30px;display:flex;flex-direction:column;justify-content:space-between;
+  background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);
+}
+.front .rec{font-size:.9rem;color:var(--muted)}
+.front h2{font-family:"Fredoka","Trebuchet MS",sans-serif;font-weight:600;font-size:clamp(1.8rem,6vw,3rem);line-height:1.08;margin:12px 0}
+.front .hint{font-size:.95rem;color:var(--muted)}
+.tally{display:inline-flex;gap:4px;align-items:flex-end;height:22px}
+.tally i{display:block;width:4px;background:var(--mint);border-radius:2px}
+.back{justify-content:flex-start;transform:rotateY(180deg);background:var(--mint-soft);border-color:var(--mint);box-shadow:8px 8px 0 var(--mint)}
+.back .term{font-family:"Fredoka","Trebuchet MS",sans-serif;font-weight:600;font-size:1.15rem;margin:0}
+.back .def{font-size:clamp(1.1rem,3.4vw,1.35rem);line-height:1.5;margin:14px 0 0;max-width:58ch}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.controls button{
+  font:700 1rem "Atkinson Hyperlegible",Verdana,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);
+  border-radius:10px;padding:10px 16px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)
+}
+.controls button:hover{background:var(--sun)}
+.controls button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.controls button:focus-visible,.bars button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.controls .count{margin-left:auto;font-weight:700}
+.chart{margin-top:26px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:16px 16px 10px}
+.chart h3{font-family:"Fredoka","Trebuchet MS",sans-serif;font-weight:500;font-size:1.05rem;margin:0 0 10px}
+.bars{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:5px;align-items:end;height:96px;border-bottom:2px solid var(--ink)}
+.bars button{
+  height:22%;border:0;border-radius:4px 4px 0 0;background:var(--grid);cursor:pointer;padding:0;transition:height .35s ease,background .2s
+}
+.bars button.seen{height:100%;background:var(--mint)}
+.bars button.current{box-shadow:inset 0 0 0 3px var(--ink)}
+.chart .legend{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:520px){.face{padding:22px 20px}.controls .count{margin-left:0;width:100%}}
+@media (prefers-reduced-motion:reduce){
+  .card{transition:none}.bars button{transition:none}
+  .card.flipped{transform:none}.card.flipped .front{visibility:hidden}.card:not(.flipped) .back{visibility:hidden}.back{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Data Science word lab</h1>
+    <p>Chapter 8, Introduction to Data Science. Read the word, say its meaning aloud, then flip the card to check. Every card you open grows a bar in the chart below.</p>
+  </header>
+
+  <div class="stage">
+    <button class="card" id="card" aria-describedby="howto">
+      <div class="face front">
+        <div class="rec" id="rec"></div>
+        <h2 id="term"></h2>
+        <div class="hint"><span class="tally" aria-hidden="true"><i style="height:10px"></i><i style="height:16px"></i><i style="height:22px"></i></span> Tap, click or press Enter to see the meaning</div>
+      </div>
+      <div class="face back">
+        <p class="term" id="term2"></p>
+        <p class="def" id="def"></p>
+      </div>
+    </button>
+    <p id="howto" class="sr">Press Enter or Space to flip. Use the left and right arrow keys to move between cards.</p>
+  </div>
+
+  <div class="controls">
+    <button id="prev" type="button">Previous</button>
+    <button id="flip" type="button">Flip card</button>
+    <button id="next" type="button">Next</button>
+    <button id="shuffle" type="button">Shuffle</button>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+
+  <section class="chart" aria-label="Progress chart">
+    <h3 id="seenText"></h3>
+    <div class="bars" id="bars"></div>
+    <div class="legend"><span>Each bar is one card</span><span>Tall green bar = meaning checked</span></div>
+  </section>
+</div>
+<script>
+const WORDS = [["Artificial Intelligence (AI)","The intelligence shown by machines; the ability of a computer to perform tasks that normally need human intelligence, such as recognising faces or understanding speech."],["Big Data","A very large amount of data created very fast and in many forms such as text, pictures, videos and numbers, which needs special computer tools to store and understand."],["Binary Form","The way a computer stores all information, using only two states, '0' and '1'; data is converted into binary so that the computer can process it."],["Computer Vision (CV)","The domain of AI that creates digital systems which can process, interpret and understand visual inputs such as pictures and videos, in a way similar to humans."],["Continuous Data","Quantitative data that can take any value within a range, including decimals and fractions, and usually changes over time — for example, height or temperature."],["Data","Facts and figures that can be processed into useful information; data is called the fuel for artificial intelligence."],["Data Analysis","The process of studying collected data to find patterns and useful information, such as when a video app studies watch history to suggest new videos."],["Data Science","A domain of AI and a branch of technology that collects, organises, analyses and interprets data to find useful information and help make decisions or predictions."],["Data Scientist","A person who uses different tools, computer programs and AI models to study and understand data."],["Discrete Data","Quantitative data made of specific, fixed values, usually whole numbers that cannot be divided further — for example, the number of students in a class."],["Life Cycle of Data Science","The five steps used to study data and find useful information from it: Capture, Maintain, Process, Analyse and Communicate."],["Natural Language Processing (NLP)","The domain of AI that gives machines the ability to interpret and understand human language."],["Nominal Data","Qualitative data used to name or label things, with no order — for example, colours like red, blue and green."],["Ordinal Data","Qualitative data that shows order or rank, so items can be arranged from low to high — for example, ratings like poor, average and excellent."],["Qualitative Data","Data that describes how something looks, feels or behaves; it is expressed in words and collected through observation — for example, 'sweet mango'."],["Quantitative Data","Data that can be measured or written in numbers; it is collected using measuring tools — for example, '25 students' or '38 °C'."]];
+let order = WORDS.map((_, i) => i), pos = 0;
+const seen = new Set();
+const $ = id => document.getElementById(id);
+const card = $("card"), bars = $("bars");
+bars.style.setProperty("--n", WORDS.length);
+WORDS.forEach((w, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.setAttribute("aria-label", "Go to card: " + w[0]);
+  b.addEventListener("click", () => { pos = order.indexOf(i); render(false); card.focus(); });
+  bars.appendChild(b);
+});
+function render(keepFlip) {
+  const i = order[pos], w = WORDS[i];
+  if (!keepFlip) card.classList.remove("flipped");
+  $("term").textContent = w[0]; $("term2").textContent = w[0]; $("def").textContent = w[1];
+  $("rec").textContent = "Record " + String(i + 1).padStart(2, "0") + " of " + WORDS.length;
+  $("count").textContent = "Card " + (pos + 1) + " of " + WORDS.length;
+  card.setAttribute("aria-label", card.classList.contains("flipped") ? w[0] + ": " + w[1] : "Keyword: " + w[0] + ". Press to reveal its meaning.");
+  [...bars.children].forEach((b, k) => { b.classList.toggle("seen", seen.has(k)); b.classList.toggle("current", k === i); });
+  $("seenText").textContent = seen.size === WORDS.length ? "All " + WORDS.length + " meanings checked. Well done, data detective!" : seen.size + " of " + WORDS.length + " meanings checked";
+}
+function flip() { card.classList.toggle("flipped"); if (card.classList.contains("flipped")) seen.add(order[pos]); render(true); }
+function go(d) { pos = (pos + d + WORDS.length) % WORDS.length; render(false); }
+card.addEventListener("click", flip);
+$("flip").addEventListener("click", flip);
+$("prev").addEventListener("click", () => go(-1));
+$("next").addEventListener("click", () => go(1));
+$("shuffle").addEventListener("click", () => {
+  for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
+  pos = 0; render(false);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") go(1);
+  else if (e.key === "ArrowLeft") go(-1);
+});
+render(false);
+</script>
+</body>
+</html>
